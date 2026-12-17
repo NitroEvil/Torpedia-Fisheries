@@ -25,7 +25,8 @@ cannot load this mod.
 
 1. Download `TorpediaFisheries-<version>.zip` from the
    [releases page](https://github.com/NitroEvil/Torpedia-Fisheries/releases).
-2. Extract the `Fisheries` folder into `Documents\My Games\Torpedia\Mods`.
+2. Extract the `Fisheries` folder into `Documents\My Games\Torpedia\Mods`, not the game folder. Create the `Mods`
+   folder if it is not there. The result must be `Documents\My Games\Torpedia\Mods\Fisheries\mod.toml`.
 3. Start the game with `TorpediaML.exe` and enable Torpedia Fisheries in the mod list.
 
 ## Licence
