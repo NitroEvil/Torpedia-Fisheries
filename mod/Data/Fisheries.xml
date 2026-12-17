@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="Fisheries.FishTrap" Path="Textures/FishTrap.png" />
+    <Texture Id="Fisheries.FishTrapFull" Path="Textures/FishTrapFull.png" />
+    <Texture Id="Fisheries.FishTrapLashing" Path="Textures/FishTrapLashing.png" />
+
+    <!--
+        A fishing station run by no one (see FishTrap). The bait sits at the trap (next to no LineLength, and no
+        LineTexture, so no line or lure is drawn). Small fish flee from hull blocks within 3 and people within 5,
+        so CatchRadius reaches past that: a lured fish is hooked before it would turn away, and a hooked fish swims
+        the rest of the way in at ReelSpeed. BiteChance is the chance a fish in range ignores the bait at each
+        ping, so a trap, at 0.95 every 4 seconds, lures far less often than a rod at 0.15 every 1.5.
+    -->
+    <FishTrap Id="Fisheries.FishTrap" Skill="Fishing" Tier="1" Category="Device" MaxStorableAmount="2" OutputSlots="2" WorkSpeed="1" WorksInWater="true">
+        <Window Kind="Storage" Show="Selected" />
+        <Exclude Rule="Block" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <GridRules>
+            <Require x="0" y="0" Flag="Outside" />
+            <Require x="1" y="0" Flag="Outside" />
+        </GridRules>
+        <DisplayName Value="Fish Trap" />
+        <PrefabSummary>A baited cage hung from the hull. Under water it lures fish, draws them in and fillets them for collection. Needs no crew.</PrefabSummary>
+        <!-- The art fills 204 by 102 of the texture's 256 pixels, so this draws a trap 1.5 cells wide and 0.7 high, the height of a flotation barrel. -->
+        <Sprite W="256" H="256" PivotX="0.5" PivotY="0.5" SizeX="1.88" SizeY="1.75" Layer="Devices" Order="0">
+            <TextureRef Id="Fisheries.FishTrap" />
+            <Position X="0.5" Y="0" />
+        </Sprite>
+        <Sprite W="256" H="256" PivotX="0.5" PivotY="0.5" Name="Full" SizeX="1.88" SizeY="1.75" Layer="Devices" Order="1">
+            <TextureRef Id="Fisheries.FishTrapFull" />
+            <Position X="0.5" Y="0" />
+        </Sprite>
+        <!-- The lashing's canvas is the trap's two cells. Its ties run down the rope bands drawn on the trap. -->
+        <Sprite W="512" H="256" PivotX="0.5" PivotY="0.5" SizeX="2" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="Fisheries.FishTrapLashing" />
+            <Position X="0.5" Y="0" />
+        </Sprite>
+        <Balance LineLength="0.05" LureRadius="10" CatchRadius="4.5" CastSpeed="3" ReelSpeed="2.5" PingInterval="4" BiteChance="0.95" />
+        <BaitRef Id="Bait" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0" />
+                <Size X="2" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Plank"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Rope"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWood" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <InteractCells>
+            <Cell X="0" Y="0" />
+            <Cell X="1" Y="0" />
+        </InteractCells>
+    </FishTrap>
+</Defs>

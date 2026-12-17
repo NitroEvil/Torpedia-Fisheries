@@ -1,0 +1,8 @@
+id = "fisheries"
+name = "Torpedia Fisheries"
+version = "0.1.0"
+author = "NitroEvil"
+description = "A baited fish trap that hangs under the hull and lures in fish for the crew to collect."
+assets = [
+"Data/Fisheries.xml",
+]
