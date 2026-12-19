@@ -8,7 +8,8 @@ Fishing mod for Torpedia. Catch fish without tying up the crew, starting with a 
 - Costs 4 planks and 2 rope.
 - Uses the same bait as the fishing station, one for each catch.
 - Works by itself while under water: fish swim in and are filleted. It catches far less often than a crewed
-  fishing station.
+  fishing station. Change how often it lures fish under Settings > Mod settings > Torpedia Fisheries, from
+  0.25 to 4 times as often.
 - Shows fish inside when there is a catch to collect.
 - Right-click it and choose **Collect Catch** to send a sailor to fetch the fillets and stow them. Crew do not
   empty it unless asked.
@@ -18,8 +19,8 @@ Fishing mod for Torpedia. Catch fish without tying up the crew, starting with a 
 ## Requirements
 
 This is a code mod, so it needs the [TorpediaML](https://github.com/TorpediaML/TorpediaML) mod loader. Install
-TorpediaML first and start the game with `TorpediaML.exe`. Started through `Torpedia.exe` alone, the game
-cannot load this mod.
+TorpediaML 0.6.0-preview.1 or later first and start the game with `TorpediaML.exe`. Started through `Torpedia.exe`
+alone, the game cannot load this mod.
 
 ## Install
 

@@ -1,8 +1,16 @@
 id = "fisheries"
 name = "Torpedia Fisheries"
-version = "0.1.0"
+version = "0.2.0"
 author = "NitroEvil"
 description = "A baited fish trap that hangs under the hull and lures in fish for the crew to collect."
 assets = [
 "Data/Fisheries.xml",
 ]
+
+[torpediaml]
+# The lowest TorpediaML with mod settings, which the lure speed setting needs.
+required_version = "0.6.0-preview.1"
+mod_version_preview = 1
+
+[torpediaml.github]
+url = "https://github.com/NitroEvil/Torpedia-Fisheries"
