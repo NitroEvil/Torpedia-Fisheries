@@ -7,6 +7,8 @@ public sealed class FisheriesMod : ITorpediaMod
     public void OnLoad(ModContext context)
     {
         context.RegisterDefTag("FishTrap", typeof(FishTrapDef));
+        FishTrapDef.LureSpeed = context.Settings.Slider("lureSpeed", "Fish trap lure speed", defaultValue: 1f, min: 0.25f, max: 4f);
+        FishTrapDef.LureSpeed.Changed += speed => FishTrapDef.Loaded?.SetLureSpeed(speed);
         context.Harmony.PatchAll(typeof(FisheriesMod).Assembly);
     }
 }

@@ -9,7 +9,8 @@
         LineTexture, so no line or lure is drawn). Small fish flee from hull blocks within 3 and people within 5,
         so CatchRadius reaches past that: a lured fish is hooked before it would turn away, and a hooked fish swims
         the rest of the way in at ReelSpeed. BiteChance is the chance a fish in range ignores the bait at each
-        ping, so a trap, at 0.95 every 4 seconds, lures far less often than a rod at 0.15 every 1.5.
+        ping, so a trap, at 0.95 every 4 seconds, lures far less often than a rod at 0.15 every 1.5. The "Fish trap
+        lure speed" mod setting divides PingInterval when the game loads.
     -->
     <FishTrap Id="Fisheries.FishTrap" Skill="Fishing" Tier="1" Category="Device" MaxStorableAmount="2" OutputSlots="2" WorkSpeed="1" WorksInWater="true">
         <Window Kind="Storage" Show="Selected" />

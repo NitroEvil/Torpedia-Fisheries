@@ -9,7 +9,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
     <Refs>$(MSBuildThisFileDirectory)..\..\refs\</Refs>
   </PropertyGroup>
@@ -19,6 +19,7 @@
     <Reference Include="Brutal.Numerics" HintPath="$(Refs)Brutal.Numerics.dll" Private="false" />
     <Reference Include="TorpediaML.Loader" HintPath="$(Refs)TorpediaML.Loader.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(Refs)0Harmony.dll" Private="false" />
+    <InternalsVisibleTo Include="TorpediaFisheries.Tests" />
   </ItemGroup>
 
   <Target Name="CopyToMod" AfterTargets="Build">
