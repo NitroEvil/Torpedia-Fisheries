@@ -74,6 +74,11 @@ public sealed class FishTrap : FishingStation
             return;
         }
         InteractionPanel.Clear();
+        CollectCatch();
+    }
+
+    internal void CollectCatch()
+    {
         for (int i = 0; i < OutputSlotCount; i++)
         {
             if (OutputItem(i) is { Task: null } item)
