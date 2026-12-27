@@ -7,6 +7,9 @@ namespace TorpediaFisheries.InGameTests;
 [ClassDataSource<GameSession>(Shared = SharedType.PerTestSession)]
 public sealed class FishTrapTests(GameSession game)
 {
+    // Idle crew look for food at least every five game seconds.
+    private const int _watchMs = 15000;
+
     [Test]
     public async Task A_baited_trap_lands_a_fish_as_fillets_for_one_bait()
     {
@@ -16,6 +19,18 @@ public sealed class FishTrapTests(GameSession game)
 
         // Of the five, one more bait is always out for the next fish, and more fish may have followed the first in.
         await game.WaitForTrap("(bait=3 .*catch=1x|bait=2 .*catch=2x|bait=1 .*catch=3x)FishFillet");
+    }
+
+    [Test]
+    public async Task Crew_without_food_leave_the_catch_alone()
+    {
+        await Start();
+        await Catch();
+
+        int landed = game.Mark();
+        await Task.Delay(_watchMs);
+        await Assert.That(game.Count("trace: order on catch", landed)).IsEqualTo(0);
+        await game.WaitForTrap(@"catch=\d+xFishFillet order=none");
     }
 
     [Test]
