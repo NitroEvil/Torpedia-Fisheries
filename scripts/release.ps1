@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds the mod and packages it as dist/TorpediaFisheries-<version>.zip, holding one Fisheries folder to extract into
+Builds the mod and packages it as dist/fisheries-<version>.zip, holding one Fisheries folder to extract into
 the game's Mods folder. With -Publish it also creates the GitHub release for that version.
 
 The build needs the game's assemblies in refs/, so this runs on a machine with the game installed and cannot
@@ -41,7 +41,7 @@ if (Select-String -Path mod/Code/TorpediaFisheries.dll -Pattern 'fishstate' -Qui
 Invoke-Checked 'Tests' { dotnet test -c Release --no-build }
 
 $stage = 'dist/Fisheries'
-$zip = "dist/TorpediaFisheries-$version.zip"
+$zip = "dist/fisheries-$version.zip"
 if (Test-Path dist) { Remove-Item dist -Recurse -Force }
 New-Item -ItemType Directory $stage | Out-Null
 Copy-Item mod/* $stage -Recurse
