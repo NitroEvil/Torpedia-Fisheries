@@ -1,6 +1,11 @@
 id = "fisheries"
 name = "Torpedia Fisheries"
-version = "0.2.0"
+version = "0.2.1"
+version_message = """
+Crew no longer swim out to a fish trap as soon as it catches something, which scared the other fish away. The catch stays in the trap until you right-click it and choose Collect Catch.
+This works for traps you have already placed too.
+Raw fillets still spoil if left in the trap.
+"""
 author = "NitroEvil"
 description = "A baited fish trap that hangs under the hull and lures in fish for the crew to collect."
 assets = [

@@ -11,8 +11,8 @@ Fishing mod for Torpedia. Catch fish without tying up the crew, starting with a 
   fishing station. Change how often it lures fish under Settings > Mod settings > Torpedia Fisheries, from
   0.25 to 4 times as often.
 - Shows fish inside when there is a catch to collect.
-- Right-click it and choose **Collect Catch** to send a sailor to fetch the fillets and stow them. Crew do not
-  empty it unless asked.
+- Right-click it and choose **Collect Catch** to send a sailor to fetch the fillets and stow them. Crew leave
+  the catch alone until then, so they do not scare the fish away.
 
 **Drop Bait** empties the whole trap, so any fillets inside end up in the sea.
 

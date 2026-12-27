@@ -40,6 +40,12 @@ public sealed class FishTrap : FishingStation
     }
 
     /// <summary>
+    /// Crew fetch free food and ingredients unasked, and a swimmer at the trap scares the fish away. Collect Catch does
+    /// not ask this.
+    /// </summary>
+    public override bool CanGive(Item item) => false;
+
+    /// <summary>
     /// Hides the operator entries, since nobody works a trap.
     /// </summary>
     public override InteractionResult OnInteraction(InteractionObject interaction, bool doInteraction = false) =>
@@ -74,6 +80,11 @@ public sealed class FishTrap : FishingStation
             return;
         }
         InteractionPanel.Clear();
+        CollectCatch();
+    }
+
+    internal void CollectCatch()
+    {
         for (int i = 0; i < OutputSlotCount; i++)
         {
             if (OutputItem(i) is { Task: null } item)
