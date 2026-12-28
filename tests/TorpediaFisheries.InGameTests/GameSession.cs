@@ -42,6 +42,12 @@ public sealed partial class GameSession : IAsyncInitializer, IAsyncDisposable
 
     public Task WaitForTrap(string state, int seconds = 30) => SendUntil("fishstate", $"state: trap .*{state}", 1, seconds);
 
+    public Task WaitForTank(string state, int seconds = 30) => SendUntil("fishtankstate", $"tankstate: tank .*{state}", 1, seconds);
+
+    public Task WaitForFridge() => SendUntil("fishfridgestate", "fridgestate: powered=True", 1, 30);
+
+    public Task WaitForCount(string defId, int count, int seconds) => SendUntil($"fishcount {defId}", $"count: {defId}={count}$", 1, seconds);
+
     /// <summary>
     /// Sends a new shoal every ten seconds, because one that is startled by the hull or a swimmer flees without biting.
     /// </summary>

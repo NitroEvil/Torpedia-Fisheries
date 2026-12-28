@@ -1,20 +1,22 @@
 id = "fisheries"
 name = "Torpedia Fisheries"
-version = "0.2.1"
+version = "0.3.0"
 version_message = """
-Crew no longer swim out to a fish trap as soon as it catches something, which scared the other fish away. The catch stays in the trap until you right-click it and choose Collect Catch.
-This works for traps you have already placed too.
-Raw fillets still spoil if left in the trap.
+Fish traps now land live fish instead of fillets. Butcher them by hand, or keep them in the new fish tank, which breeds them while it has bait and power.
+A live fish out of water dies in 12 hours. Fillets already in a placed trap stay as they are.
+This is a preview. Back up your save before trying it.
+Needs TorpediaML 0.7.0-preview.1 or later.
 """
 author = "NitroEvil"
-description = "A baited fish trap that hangs under the hull and lures in fish for the crew to collect."
+description = "A baited fish trap that hangs under the hull, and a powered tank that breeds the fish it catches."
 assets = [
 "Data/Fisheries.xml",
 ]
 
 [torpediaml]
-# TorpediaML with mod settings, which the lure speed setting needs.
-required_version = "0.6.0"
+# TorpediaML with mod save data, which the fish tank needs.
+required_version = "0.7.0-preview.1"
+mod_version_preview = 1
 
 [torpediaml.github]
 url = "https://github.com/NitroEvil/Torpedia-Fisheries"

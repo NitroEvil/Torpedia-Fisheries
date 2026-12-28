@@ -11,18 +11,18 @@ public sealed class FishTrapTests(GameSession game)
     private const int _watchMs = 15000;
 
     [Test]
-    public async Task A_baited_trap_lands_a_fish_as_fillets_for_one_bait()
+    public async Task A_baited_trap_lands_a_live_fish_for_one_bait()
     {
         await Start();
 
         await Catch();
 
         // Of the five, one more bait is always out for the next fish, and more fish may have followed the first in.
-        await game.WaitForTrap("(bait=3 .*catch=1x|bait=2 .*catch=2x|bait=1 .*catch=3x)FishFillet");
+        await game.WaitForTrap("(bait=3 .*catch=1x|bait=2 .*catch=2x|bait=1 .*catch=3x)Fisheries.LiveFish");
     }
 
     [Test]
-    public async Task Crew_without_food_leave_the_catch_alone()
+    public async Task Crew_without_food_leave_the_catch_alone_and_it_stays_alive()
     {
         await Start();
         await Catch();
@@ -30,7 +30,8 @@ public sealed class FishTrapTests(GameSession game)
         int landed = game.Mark();
         await Task.Delay(_watchMs);
         await Assert.That(game.Count("trace: order on catch", landed)).IsEqualTo(0);
-        await game.WaitForTrap(@"catch=\d+xFishFillet order=none");
+        // A fish in a working trap is under water, so its time does not run.
+        await game.WaitForTrap(@"catch=\d+xFisheries.LiveFish order=none spoil=0.000");
     }
 
     [Test]

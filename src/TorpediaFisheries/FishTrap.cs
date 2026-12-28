@@ -6,7 +6,7 @@ namespace TorpediaFisheries;
 /// A fishing station that fishes by itself while under water (see <see cref="TrapIsOperated"/>): the base cast,
 /// lure, hook and land loop runs with the bait at the trap (see <see cref="TrapMouth"/>). A lured fish swims to
 /// the trap, is hooked a little way out, swims the rest of the way in (see <see cref="HookedFishSwimsIn"/>) and is
-/// landed as fillets in the output slots. One bait per catch. Bait is loaded by hand, by stowing or "Refill bait",
+/// landed as a live fish in the output slots (see <see cref="TrapLandsLiveFish"/>). One bait per catch. Bait is loaded by hand, by stowing or "Refill bait",
 /// as on the fishing station.
 /// </summary>
 public sealed class FishTrap : FishingStation
