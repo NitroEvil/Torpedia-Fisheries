@@ -59,4 +59,150 @@
             <Cell X="1" Y="0" />
         </InteractCells>
     </FishTrap>
+    <!--
+        A fish out of water is dead when rancid, which the game puts at 0.75 of the shelf life: 12 of these 16 hours.
+        It stacks to 20 through the quality, which the game requires of a food.
+    -->
+    <Food Id="Fisheries.LiveFish" Tier="0" Category="Resource" Price="10">
+        <DisplayName Value="Live Fish" />
+        <PluralName Value="Live Fish" />
+        <ItemTypeFlag Type="Food" />
+        <ItemTypeFlag Type="RawResource" />
+        <PrefabSummary>A fish fresh from the trap. Butcher it by hand or keep it in a fish tank. Out of water it dies in 12 hours.</PrefabSummary>
+        <Colliders>
+            <CapsuleCollider IsTrigger="false" Layer="12">
+                <Offset X="0" Y="0" />
+                <Size X="0.49" Y="0.39" />
+                <Direction Value="1" />
+            </CapsuleCollider>
+        </Colliders>
+        <PhysicsProperties ImpactSound="Flesh">
+            <Buoyancy>
+                <Force Value="-7" />
+            </Buoyancy>
+        </PhysicsProperties>
+        <FoodStats Calories="0" VitaminC="0" ShelfLifeHours="16" ShelfLifeHoursInFridge="16" EatSeconds="5">
+            <FoodQualityRef Id="FoodQuality.Simple" />
+            <MainIngredientRef Id="Ingredient.Fish" />
+        </FoodStats>
+        <!-- The game's silver fish, half a cell long: its parts at 0.12 of the size and place the creature def gives them. -->
+        <Sprite Name="Body" X="98" Y="266" W="342" H="217" SizeX="0.498" SizeY="0.318" Layer="Items" Order="2"><TextureRef Id="SmallFish_SilverFish_Dif" /></Sprite>
+        <Sprite Name="Tail" X="43" Y="31" W="105" H="185" PivotX="0.17" PivotY="0.5" SizeX="0.152" SizeY="0.27" Layer="Items" Order="3"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.21" Y="0" /></Sprite>
+        <Sprite Name="UpperFin" X="201" Y="30" W="101" H="88" PivotX="0.42" PivotY="0.12" SizeX="0.148" SizeY="0.13" Layer="Items" Order="5"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="-0.018" Y="0.148" /></Sprite>
+        <Sprite Name="LowerFin" X="356" Y="28" W="101" H="89" PivotX="0.42" PivotY="0.92" SizeX="0.148" SizeY="0.107" Layer="Items" Order="6"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="-0.018" Y="-0.082" /></Sprite>
+        <Sprite Name="Eye" X="228" Y="167" W="48" H="48" SizeX="0.056" SizeY="0.056" Layer="Items" Order="7"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="-0.152" Y="0.055" /></Sprite>
+    </Food>
+
+    <!--
+        Butchering. A process of its own keeps it off the benches, which would take dead fish. The "Fillets per fish"
+        mod setting replaces ItemsMade.
+    -->
+    <Food Id="FishFillet" Modify="Patch">
+        <Crafting TimeSec="10" ItemsMade="2" Basic="true" ByHand="true" Process="Butchering">
+            <Resource Quantity="1">
+                <ThingRef Id="Fisheries.LiveFish" />
+            </Resource>
+        </Crafting>
+    </Food>
+
+    <Texture Id="Fisheries.FishTank" Path="Textures/FishTank.png" />
+    <Texture Id="Fisheries.FishTankSurface" Path="Textures/FishTankSurface.png" />
+
+    <!-- A fridge for live fish and bait that breeds them (see FishTank). Two cells wide and two high, indoors. -->
+    <FishTank Id="Fisheries.FishTank" Tier="2" Category="Device" MaxStorableAmount="3" MaxFish="20" BreedHours="24">
+        <Window Kind="Storage" Show="Selected" />
+        <Exclude Rule="Block" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <GridRules>
+            <Forbid x="0" y="0" Flag="Outside" />
+            <Forbid x="1" y="0" Flag="Outside" />
+            <Forbid x="0" y="1" Flag="Outside" />
+            <Forbid x="1" y="1" Flag="Outside" />
+        </GridRules>
+        <BasePowerUsage Value="5" />
+        <PowerLights>
+            <Red X="0.293" Y="-0.215" />
+            <Green X="0.461" Y="-0.215" />
+        </PowerLights>
+        <DisplayName Value="Fish Tank" />
+        <PrefabSummary>Keeps live fish and breeds them while it has bait. Fish born above the number you keep become fillets. Needs power, or the fish die.</PrefabSummary>
+        <Sprite W="512" H="512" PivotX="0.5" PivotY="0.5" SizeX="2" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="Fisheries.FishTank" />
+            <Position X="0.5" Y="0.5" />
+        </Sprite>
+        <!-- The water's surface, cut from the tank's picture and rocked by FishTank while the tank runs. -->
+        <Sprite Name="Surface" W="346" H="40" PivotX="0.5" PivotY="0.5" SizeX="1.352" SizeY="0.156" Layer="Devices" Order="5">
+            <TextureRef Id="Fisheries.FishTankSurface" />
+            <Position X="0.496" Y="1.016" />
+        </Sprite>
+        <!-- The game's own bubble, one cell wide before FishTank sizes and places it. -->
+        <Sprite Name="Bubble0" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble1" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble2" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble3" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble4" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble5" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble6" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble7" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble8" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble9" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble10" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Bubble11" SizeX="1" SizeY="1" Layer="Devices" Order="200"><TextureRef Id="WaterBubble_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <!--
+            Ten fish built from the parts of the game's small fish, placed by TankSchool. Each fish has its own band of
+            orders, so one swims in front of another whole. Fish and bubbles are next to nothing at rest, which is how
+            the build menu and the building ghost draw them. They stay out of the first four sprites: the game squashes
+            those for a moment when crew stow something, from where they stood when it started.
+        -->
+        <Sprite Name="Fish0Body" X="49" Y="243" W="415" H="265" SizeX="4.15" SizeY="2.65" Layer="Devices" Order="12"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish0Tail" X="35" Y="14" W="127" H="225" PivotX="0.14" PivotY="0.5" SizeX="1.27" SizeY="2.25" Layer="Devices" Order="13"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish0UpperFin" X="202" Y="11" W="123" H="108" PivotX="0.44" PivotY="0.14" SizeX="1.23" SizeY="1.08" Layer="Devices" Order="15"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish0LowerFin" X="353" Y="12" W="125" H="107" PivotX="0.4" PivotY="0.88" SizeX="1.23" SizeY="0.89" Layer="Devices" Order="16"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish0Eye" X="237" Y="150" W="57" H="57" SizeX="0.47" SizeY="0.47" Layer="Devices" Order="17"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish1Body" X="98" Y="266" W="342" H="217" SizeX="4.15" SizeY="2.65" Layer="Devices" Order="22"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish1Tail" X="43" Y="31" W="105" H="185" PivotX="0.17" PivotY="0.5" SizeX="1.27" SizeY="2.25" Layer="Devices" Order="23"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish1UpperFin" X="201" Y="30" W="101" H="88" PivotX="0.42" PivotY="0.12" SizeX="1.23" SizeY="1.08" Layer="Devices" Order="25"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish1LowerFin" X="356" Y="28" W="101" H="89" PivotX="0.42" PivotY="0.92" SizeX="1.23" SizeY="0.89" Layer="Devices" Order="26"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish1Eye" X="228" Y="167" W="48" H="48" SizeX="0.47" SizeY="0.47" Layer="Devices" Order="27"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish2Body" X="81" Y="267" W="349" H="232" SizeX="4.15" SizeY="2.65" Layer="Devices" Order="32"><TextureRef Id="SmallFish_YellowFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish2Tail" X="26" Y="12" W="122" H="150" PivotX="0.13" PivotY="0.5" SizeX="1.27" SizeY="2.25" Layer="Devices" Order="33"><TextureRef Id="SmallFish_YellowFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish2UpperFin" X="182" Y="18" W="138" H="123" PivotX="0.33" PivotY="0.08" SizeX="1.23" SizeY="1.08" Layer="Devices" Order="35"><TextureRef Id="SmallFish_YellowFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish2LowerFin" X="324" Y="26" W="159" H="105" PivotX="0.48" PivotY="0.89" SizeX="1.23" SizeY="0.89" Layer="Devices" Order="36"><TextureRef Id="SmallFish_YellowFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish2Eye" X="220" Y="177" W="47" H="47" SizeX="0.47" SizeY="0.47" Layer="Devices" Order="37"><TextureRef Id="SmallFish_YellowFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish3Body" X="49" Y="243" W="415" H="265" SizeX="4.15" SizeY="2.65" Layer="Devices" Order="42"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish3Tail" X="35" Y="14" W="127" H="225" PivotX="0.14" PivotY="0.5" SizeX="1.27" SizeY="2.25" Layer="Devices" Order="43"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish3UpperFin" X="202" Y="11" W="123" H="108" PivotX="0.44" PivotY="0.14" SizeX="1.23" SizeY="1.08" Layer="Devices" Order="45"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish3LowerFin" X="353" Y="12" W="125" H="107" PivotX="0.4" PivotY="0.88" SizeX="1.23" SizeY="0.89" Layer="Devices" Order="46"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish3Eye" X="237" Y="150" W="57" H="57" SizeX="0.47" SizeY="0.47" Layer="Devices" Order="47"><TextureRef Id="SmallFish_Bluefish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish4Body" X="98" Y="266" W="342" H="217" SizeX="4.15" SizeY="2.65" Layer="Devices" Order="52"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish4Tail" X="43" Y="31" W="105" H="185" PivotX="0.17" PivotY="0.5" SizeX="1.27" SizeY="2.25" Layer="Devices" Order="53"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish4UpperFin" X="201" Y="30" W="101" H="88" PivotX="0.42" PivotY="0.12" SizeX="1.23" SizeY="1.08" Layer="Devices" Order="55"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish4LowerFin" X="356" Y="28" W="101" H="89" PivotX="0.42" PivotY="0.92" SizeX="1.23" SizeY="0.89" Layer="Devices" Order="56"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Sprite Name="Fish4Eye" X="228" Y="167" W="48" H="48" SizeX="0.47" SizeY="0.47" Layer="Devices" Order="57"><TextureRef Id="SmallFish_SilverFish_Dif" /><Position X="0.5" Y="0.5" /><Scale X="0.001" Y="0.001" /></Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0.5" />
+                <Size X="2" Y="2" />
+            </BoxCollider>
+        </Colliders>
+        <PhysicsProperties Mass="1" Displacement="4" />
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="CopperWire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageSilicaIron" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <InteractCells>
+            <Cell X="-1" Y="0" />
+            <Cell X="0" Y="0" />
+            <Cell X="1" Y="0" />
+            <Cell X="2" Y="0" />
+        </InteractCells>
+    </FishTank>
 </Defs>

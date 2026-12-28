@@ -9,7 +9,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.2.1</Version>
+    <Version>0.3.0</Version>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
     <Refs>$(MSBuildThisFileDirectory)..\..\refs\</Refs>
   </PropertyGroup>
@@ -20,6 +20,11 @@
     <Reference Include="TorpediaML.Loader" HintPath="$(Refs)TorpediaML.Loader.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(Refs)0Harmony.dll" Private="false" />
     <InternalsVisibleTo Include="TorpediaFisheries.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Brutal.ImGui" HintPath="$(Refs)Brutal.ImGui.dll" Private="false" />
+    <Reference Include="Brutal.Strings" HintPath="$(Refs)Brutal.Strings.dll" Private="false" />
   </ItemGroup>
 
   <!-- Used only by TestCommands.cs. -->
