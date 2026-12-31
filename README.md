@@ -45,8 +45,8 @@ Fishing mod for Torpedia. Catch fish without tying up the crew with a fish trap,
 ## Requirements
 
 This is a code mod, so it needs the [TorpediaML](https://github.com/TorpediaML/TorpediaML) mod loader. Install
-TorpediaML 0.7.0-preview.1 or later first and start the game with `TorpediaML.exe`. Started through `Torpedia.exe`
-alone, the game cannot load this mod.
+TorpediaML 0.7.0-preview.3 or later first and start the game with `TorpediaML.exe`. Started through
+`Torpedia.exe` alone, the game cannot load this mod.
 
 ## Install
 

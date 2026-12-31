@@ -173,12 +173,21 @@ public sealed class FishTank : Refrigerator
         return running;
     }
 
+    public override ThingData SerializeSave(bool onlyMakeDataObject = false)
+    {
+        FishTankDef.SaveData.Set(this, new FishTankData { KeepCount = KeepCount, KeepBait = KeepBait, BreedProgress = _breedProgress });
+        return base.SerializeSave(onlyMakeDataObject);
+    }
+
     public override void DeserializeSave(ThingData saveData)
     {
         base.DeserializeSave(saveData);
-        KeepCount = Math.Clamp(FishTankDef.SaveData.Get(this, "keepCount", KeepCount), MinKeep, FishTankDef.MaxFish);
-        KeepBait = Math.Clamp(FishTankDef.SaveData.Get(this, "keepBait", KeepBait), 0, MaxBait);
-        _breedProgress = FishTankDef.SaveData.Get(this, "breedProgress", 0f);
+        if (FishTankDef.SaveData.Get<FishTankData>(this) is { } data)
+        {
+            KeepCount = Math.Clamp(data.KeepCount, MinKeep, FishTankDef.MaxFish);
+            KeepBait = Math.Clamp(data.KeepBait, 0, MaxBait);
+            _breedProgress = data.BreedProgress;
+        }
     }
 
     public override void DrawTooltip()
@@ -201,13 +210,11 @@ public sealed class FishTank : Refrigerator
     internal void ChangeKeepCount(int delta)
     {
         KeepCount = Math.Clamp(KeepCount + delta, MinKeep, FishTankDef.MaxFish);
-        FishTankDef.SaveData.Set(this, "keepCount", KeepCount);
     }
 
     internal void SetKeepBait(int amount)
     {
         KeepBait = Math.Clamp(amount, 0, MaxBait);
-        FishTankDef.SaveData.Set(this, "keepBait", KeepBait);
     }
 
     /// <summary>
@@ -336,7 +343,6 @@ public sealed class FishTank : Refrigerator
                 AddFillets();
             }
         }
-        FishTankDef.SaveData.Set(this, "breedProgress", _breedProgress);
     }
 
     private void AddFillets()
