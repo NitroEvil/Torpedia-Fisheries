@@ -4,9 +4,7 @@ version = "0.3.0"
 version_message = """
 Fish traps now land live fish instead of fillets. Butcher them by hand, or keep them in the new fish tank, which breeds them while it has bait and power.
 A live fish out of water dies in 12 hours. Fillets already in a placed trap stay as they are.
-This is a preview. Back up your save before trying it.
-Fish tanks from the earlier preview return to their default keep numbers and breeding progress.
-Needs TorpediaML 0.7.0-preview.3 or later.
+Needs TorpediaML 0.7.0 or later.
 """
 author = "NitroEvil"
 description = "A baited fish trap that hangs under the hull, and a powered tank that breeds the fish it catches."
@@ -16,8 +14,7 @@ assets = [
 
 [torpediaml]
 # TorpediaML with mod save data, which the fish tank needs.
-required_version = "0.7.0-preview.3"
-mod_version_preview = 2
+required_version = "0.7.0"
 index = true
 
 [torpediaml.github]
